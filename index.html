@@ -413,6 +413,12 @@
       object-fit: contain;
     }
 
+    .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; margin-top: 36px; }
+    .screens-grid img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .screens-grid a:focus-visible img { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .screens-grid figcaption { margin-top: 12px; font-size: 0.92rem; color: var(--text-muted); }
+    .screens-grid figcaption strong { color: var(--text); font-weight: 600; }
+
     /* Two-column: text left, code right */
     .code-section .wrap {
       display: grid;
@@ -875,6 +881,35 @@
 <span class="ln">12</span> <span class="comment"># Run it — events flow to your dashboard automatically</span>
 <span class="ln">13</span> run_vqe()</code></pre>
         </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- The dashboard -->
+    <section class="screens-section" id="dashboard">
+      <div class="wrap">
+        <h2>The dashboard</h2>
+        <p class="section-desc">From a list of runs to an answer: what ran, how good the result was, and what changed.</p>
+        <div class="screens-grid">
+          <figure>
+            <a href="images/screens/home.webp"><img src="images/screens/home.webp" alt="QObserva home page with run totals, runs over time and the most used backends" width="1440" height="900" loading="lazy" /></a>
+            <figcaption><strong>Home.</strong> Every run, on every SDK, at a glance.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/screens/circuit.webp"><img src="images/screens/circuit.webp" alt="A run's circuit drawn as a diagram, with its qubits, depth and gates" width="1440" height="900" loading="lazy" /></a>
+            <figcaption><strong>Circuit.</strong> Drawn from the recorded program.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/screens/algorithms.webp"><img src="images/screens/algorithms.webp" alt="The same algorithm compared across SDKs" width="1440" height="900" loading="lazy" /></a>
+            <figcaption><strong>Algorithm Analytics.</strong> One algorithm, compared across SDKs.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/screens/report.webp"><img src="images/screens/report.webp" alt="A benchmark report with charts" width="1440" height="900" loading="lazy" /></a>
+            <figcaption><strong>Reports.</strong> Charts and trends, ready to share as PDF.</figcaption>
+          </figure>
+        </div>
+        <p class="section-disclaimer">Sample data: real programs run on local simulators with similar noise, with dates spread over six months.</p>
       </div>
     </section>
 
