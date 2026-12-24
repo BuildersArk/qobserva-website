@@ -58,7 +58,7 @@
         "description": "Local-first observability for quantum programs. One decorator records Qiskit, Braket, Cirq, PennyLane, pyQuil and D-Wave runs in a local dashboard.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.1.12",
+        "softwareVersion": "0.2.0",
         "downloadUrl": "https://pypi.org/project/qobserva",
         "image": "https://qobserva.com/images/og-image.png",
         "offers": {
@@ -630,7 +630,7 @@
     }
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
     .feature-card {
@@ -789,7 +789,7 @@
         <span class="hero-sdk"><img src="images/sdk/dwave.png" alt="" />D-Wave</span>
       </div>
       <div class="hero-copy">
-        <p class="intro hero-shine">Runs on your machine. No cloud, no account.</p>
+        <p class="intro hero-shine">Runs on your machine. No account. Free for one person.</p>
       </div>
       <a href="#demo" class="cta">See how it works</a>
       <a href="#install" class="cta secondary">Install</a>
@@ -843,6 +843,7 @@
         <div class="copy">
           <h2>Get running</h2>
           <p class="section-desc">Install QObserva with pip, then start the local collector and dashboard. Open your browser to see runs, metrics, and analytics. Stop everything with <code style="color: var(--accent);">qobserva down</code>.</p>
+          <p class="section-desc" style="margin-top: 12px;">Free for one person for any purpose, at work too, and for academic groups of up to three. Want to use it as a team? <a href="mailto:support@qobserva.com" style="color: var(--accent);">Write to us</a>.</p>
         </div>
       </div>
     </section>
@@ -888,41 +889,41 @@
           <div class="research-card">
             <div class="icon">▣</div>
             <h3>Shots and run metrics</h3>
-            <p>See total shots, average shots per run, and success rate at a glance. Shots distribution shows how runs are spread across shot counts. Per-run details include runtime, backend, and status—filter by project, provider, or date.</p>
+            <p>See total shots, average shots per run, and success rate at a glance. Every run has its results, statistics, circuit and execution details. Filter by project, provider, status or date.</p>
             <ul>
-              <li>Shots distribution chart and KPI cards</li>
+              <li>Circuit diagrams drawn from the recorded OpenQASM or Quil</li>
               <li>Success rate trend over time</li>
-              <li>Run table with status, backend, runtime</li>
+              <li>Run search that keeps your place when you go back</li>
             </ul>
           </div>
           <div class="research-card">
             <div class="icon">◈</div>
             <h3>Measurement counts and quality</h3>
-            <p>For each run, view measurement outcome histograms (counts per bitstring), top outcomes, and Shannon entropy. Compare result quality across runs or backends. Algorithm-specific metrics: VQE energies, Grover success rates, D-Wave approximation ratios.</p>
+            <p>For each run, view measurement outcome histograms (counts per bitstring), top outcomes, and Shannon entropy. Compare result quality across runs or backends. For algorithms with a known answer, see the share of shots that hit it. For VQE and D-Wave runs, see the energy.</p>
             <ul>
               <li>Counts histogram and top-k outcomes</li>
               <li>Entropy and quality metrics</li>
-              <li>Benchmark params (energy, convergence)</li>
+              <li>Shots on target, expectation values and energy</li>
             </ul>
           </div>
           <div class="research-card">
             <div class="icon">↗</div>
             <h3>Trends over time</h3>
-            <p>Track how experiments evolve: success rate trend, provider performance over time, and average runtime trend. Depth-vs-success and cost-vs-quality scatter plots help you see trade-offs. Backend heatmaps and multi-dimensional radar show performance patterns.</p>
+            <p>Track how experiments evolve: success rate, runtime and shots on target over time. Charts of circuit depth and cost against result quality help you see trade-offs.</p>
             <ul>
               <li>Success rate and runtime trends</li>
-              <li>Circuit depth vs success, cost vs quality</li>
-              <li>Backend heatmap and radar comparison</li>
+              <li>Circuit depth and cost against result quality</li>
+              <li>Reports with trends, saved as PDF</li>
             </ul>
           </div>
           <div class="research-card">
             <div class="icon">⇄</div>
             <h3>Compare runs and SDKs</h3>
-            <p>Select two runs and compare metrics, measurement counts, entropy, and top outcomes side by side. Algorithms dashboard compares the same algorithm across SDKs—success rate, avg shots, avg runtime per provider. Backend performance and cost–quality analysis across your runs.</p>
+            <p>Select two runs and see their outcomes, circuits and gates side by side, and what was set up differently. Algorithm Analytics compares the same algorithm across SDKs: shots on target, runtime, depth and outcomes.</p>
             <ul>
-              <li>Side-by-side run comparison (metrics, counts, entropy)</li>
+              <li>Two runs side by side, with the overlap of their results</li>
               <li>Cross-SDK algorithm comparison</li>
-              <li>Backend performance and cost–quality views</li>
+              <li>Results and median runtime per backend</li>
             </ul>
           </div>
         </div>
@@ -977,13 +978,23 @@
         </div>
         <div class="feature-card">
           <div class="icon">▣</div>
-          <h3>Run & algorithm analytics</h3>
-          <p>Dashboards for run analytics and algorithm-specific comparison across SDKs.</p>
+          <h3>Analytics and reports</h3>
+          <p>Compare runs, backends and SDKs, then turn any selection of runs into a report with charts and trends.</p>
         </div>
         <div class="feature-card">
           <div class="icon">〉</div>
           <h3>Pip, Docker, Make</h3>
           <p>Install with pip and run <code>qobserva up</code>. From a source checkout you can also use Docker Compose or the Makefile.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">{ }</div>
+          <h3>Open record format</h3>
+          <p>Runs are recorded with <a href="https://github.com/openqlogbook" target="_blank" rel="noopener" style="color: var(--accent);">OpenQLogbook</a>, an open-source format and Python recorder (Apache-2.0) that any tool can use.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">◐</div>
+          <h3>Dark and light</h3>
+          <p>A dashboard made for long sessions, in the theme you prefer. Your choice is remembered.</p>
         </div>
       </div>
       </div>

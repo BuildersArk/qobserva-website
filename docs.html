@@ -453,7 +453,7 @@
 
     <div class="doc-content wrap">
       <h2>Quick Start</h2>
-      <p>Get QObserva running in 3 steps. Current release: <strong>qobserva 0.1.12</strong> (<a href="https://github.com/BuildersArk/qobserva/blob/main/CHANGELOG.md" target="_blank" rel="noopener">what's new</a>).</p>
+      <p>Get QObserva running in 3 steps. Current release: <strong>qobserva 0.2.0</strong> (<a href="https://github.com/BuildersArk/qobserva/blob/main/CHANGELOG.md" target="_blank" rel="noopener">what's new</a>).</p>
 
       <h3>1. Install QObserva</h3>
       <p>Install QObserva together with the adapter extras for the SDK you use:</p>
@@ -714,7 +714,7 @@ run()</code></pre>
               <td><code>circuit</code></td>
               <td>circuit</td>
               <td>No</td>
-              <td>The Qiskit, Cirq, Braket or pyQuil circuit that ran. QObserva records its qubits, depth, two-qubit gates and gate counts, plus its OpenQASM (Quil for pyQuil) and a text diagram. Not needed when the job or result already carries the circuit (IBM Runtime jobs, Braket results, Cirq Engine jobs, PennyLane QNodes).</td>
+              <td>The Qiskit, Cirq, Braket or pyQuil circuit that ran, or a PennyLane QNode without parameters. QObserva records its qubits, depth, two-qubit gates and gate counts, plus its OpenQASM (Quil for pyQuil) and a text diagram. Not needed when the job or result already carries the circuit (IBM Runtime jobs, Braket results, Cirq Engine jobs, PennyLane QNodes).</td>
             </tr>
             <tr>
               <td><code>measurement_key</code></td>
@@ -825,8 +825,23 @@ run()</code></pre>
       <ol>
         <li>Open <code>http://localhost:3000</code> in your browser</li>
         <li>Filter by project name (e.g., <code>qiskit_test</code>)</li>
-        <li>View run details, compare runs, and analyze trends</li>
+        <li>Open a run to see its results, statistics, circuit, execution and details</li>
       </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Page</th><th>Use it to</th></tr></thead>
+          <tbody>
+            <tr><td>Home</td><td>See all runs at a glance, search them, and see runs over time. Without runs it shows how to record the first one</td></tr>
+            <tr><td>Search Runs</td><td>Find runs by project, backend, SDK, algorithm or job ID</td></tr>
+            <tr><td>Compare</td><td>Put two runs side by side: outcomes, circuits, gates, and what was set up differently</td></tr>
+            <tr><td>Run Analytics</td><td>Compare backends by results and median runtime</td></tr>
+            <tr><td>Algorithm Analytics</td><td>Compare SDKs that ran the same algorithm. Runs without an algorithm can be named here, or on the run itself</td></tr>
+            <tr><td>Reports</td><td>Make a summary, benchmark or reliability report, or a report of one run. Print it or save it as PDF, or download the data as CSV</td></tr>
+            <tr><td>Settings</td><td>Choose the theme, and see where your data is stored and which versions are running</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Runs recorded with earlier versions appear in 0.2.0 as they are. You do not need to move any data.</p>
 
       <h2>Troubleshooting</h2>
       <ul>
