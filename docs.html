@@ -798,6 +798,31 @@ run()</code></pre>
         <li>Only pages on your own machine can send data to the collector, so websites you visit can't.</li>
       </ul>
 
+      <h2 id="openqlogbook">OpenQLogbook</h2>
+      <p>QObserva records runs with <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a>, an open-source format and Python recorder (Apache-2.0). It's installed with QObserva, so you don't need to do anything to use it.</p>
+      <p>You can also use it without QObserva. It writes one JSON record per run to a local file:</p>
+      <pre><code>from openqlogbook import record_run
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+@record_run("bell", tags={"sdk": "qiskit"})
+def bell():
+    qc = QuantumCircuit(2)
+    qc.h(0)
+    qc.cx(0, 1)
+    qc.measure_all()
+    return StatevectorSampler().run([qc], shots=1000).result()
+
+bell()   # adds one record to openqlogbook.jsonl</code></pre>
+      <p>To see those runs in QObserva, start it with <code>qobserva up</code> and send the records to its collector:</p>
+      <pre><code>from openqlogbook import HttpWriter
+
+@record_run("bell", tags={"sdk": "qiskit"},
+            writer=HttpWriter("http://127.0.0.1:8080/v1/ingest/run-event"))
+def bell():
+    ...   # as above</code></pre>
+      <p>The fields are described in the <a href="https://github.com/openqlogbook/spec" target="_blank" rel="noopener">specification</a>.</p>
+
       <h2>Common Use Cases</h2>
       <h3>Algorithm Tagging</h3>
       <p>Tag your runs with algorithm names to enable algorithm-specific dashboards:</p>
@@ -875,6 +900,7 @@ run()</code></pre>
         <a href="docs.html">Documentation</a>
         <a href="https://github.com/BuildersArk/qobserva" target="_blank" rel="noopener">GitHub</a>
         <a href="https://pypi.org/project/qobserva" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="license.html">License</a>
