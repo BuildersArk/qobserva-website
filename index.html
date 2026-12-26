@@ -420,6 +420,7 @@
       margin-bottom: 0;
       margin-top: 12px;
     }
+    .oql-logo { display: block; width: 330px; max-width: 100%; height: auto; margin: 0 0 22px; }
     .code-frame {
       border-radius: var(--radius);
       background: #1a1b26;
@@ -982,6 +983,7 @@
     <section class="code-section" id="openqlogbook">
       <div class="wrap">
         <div class="copy">
+          <img src="images/openqlogbook.svg" alt="OpenQLogbook" class="oql-logo" />
           <h2>Built on an open format</h2>
           <p class="section-desc">QObserva records every run with <strong style="color: var(--text);">OpenQLogbook</strong>, our open-source format for quantum runs: one JSON record per run, in the same shape for all six SDKs. Use it on its own, or in your own tools.</p>
           <p class="section-desc" style="margin-top: 16px;"><a href="https://github.com/openqlogbook/spec" target="_blank" rel="noopener" style="color: var(--accent);">Read the specification</a> &nbsp;·&nbsp; <a href="https://github.com/openqlogbook/openqlogbook-python" target="_blank" rel="noopener" style="color: var(--accent);">Python recorder</a></p>
@@ -1034,7 +1036,7 @@
           <p>Install with pip and run <code>qobserva up</code>. From a source checkout you can also use Docker Compose or the Makefile.</p>
         </div>
         <div class="feature-card">
-          <div class="icon">{ }</div>
+          <div class="icon" style="background: none;"><img src="images/openqlogbook-icon.svg" alt="" width="44" height="44" /></div>
           <h3>Open record format</h3>
           <p>Runs are recorded with <a href="https://github.com/openqlogbook" target="_blank" rel="noopener" style="color: var(--accent);">OpenQLogbook</a>, an open-source format and Python recorder (Apache-2.0) that any tool can use.</p>
         </div>
