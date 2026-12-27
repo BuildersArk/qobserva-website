@@ -180,6 +180,8 @@
     }
     .section-disclaimer a.disclaimer-link:hover { text-decoration: underline; }
 
+    /* menu links stop at the start of a section, just under the fixed menu */
+    html { scroll-padding-top: 84px; scroll-behavior: smooth; }
     header {
       position: sticky;
       top: 0;
@@ -412,14 +414,14 @@
     .flow svg { display: block; width: 100%; height: 100px; margin-top: 10px; overflow: visible; }
     .flow path { fill: none; vector-effect: non-scaling-stroke; }
     .flow .wire { stroke: rgba(255,255,255,0.2); stroke-width: 1.5; }
-    .flow .pulse { stroke: var(--accent-hover); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 15; animation: pulse 3.3s linear infinite; animation-delay: var(--d); }
+    .flow .pulse { stroke: var(--accent-hover); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 15; animation: pulse 8.4s linear infinite; animation-delay: var(--d); }
     @keyframes pulse { 0% { stroke-dashoffset: 15; } 55%, 100% { stroke-dashoffset: -101; } }
     .flow-owl { display: inline-flex; align-items: center; gap: 14px; padding: 12px 24px 12px 16px; border-radius: 16px; background: #0c1017; border: 1px solid var(--accent); box-shadow: 0 0 50px rgba(6,182,212,0.4); }
     .flow-owl img { height: 42px; width: auto; }
     .flow-owl code { color: var(--accent-hover); font-size: 1.05rem; }
     .flow-list { list-style: none; margin: 26px 0 0; padding: 0; text-align: left; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: #0d121b; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
-    .flow-list li { display: flex; align-items: center; gap: 14px; padding: 13px 20px; box-shadow: 0 0 0 0.5px rgba(255,255,255,0.1); animation: land 3.3s ease-out infinite; animation-delay: calc(var(--d) + 1.65s); }
-    @keyframes land { 0% { background: rgba(6,182,212,0); } 6% { background: rgba(6,182,212,0.22); } 45%, 100% { background: rgba(6,182,212,0); } }
+    .flow-list li { display: flex; align-items: center; gap: 14px; padding: 13px 20px; box-shadow: 0 0 0 0.5px rgba(255,255,255,0.1); animation: land 8.4s ease-in-out infinite; animation-delay: calc(var(--d) + 3.9s); }
+    @keyframes land { 0% { background: rgba(6,182,212,0); } 12%, 22% { background: rgba(6,182,212,0.18); } 48%, 100% { background: rgba(6,182,212,0); } }
     .flow-list img { flex: none; width: 22px; height: 22px; object-fit: contain; }
     .flow-list li > span:first-of-type { flex: 1; min-width: 0; }
     .flow-list b, .flow-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -592,7 +594,7 @@
       }
       .video-section .copy { max-width: none; }
       .code-section .copy { max-width: none; }
-      .install-section .copy { max-width: none; }
+      .install-section .copy { max-width: none; order: -1; }
     }
     @media (max-width: 768px) {
       .wrap { padding: 0 16px; }
@@ -635,7 +637,7 @@
       .hx { padding-top: 44px; }
       .hx h1 { font-size: clamp(1.9rem, 10.2vw, 4rem); }
       .hx .cta { padding: 14px 22px; }
-      .hx-screen { margin-top: 38px; padding: 0 18px; height: 60vw; perspective: 620px; }
+      .hx-screen { margin-top: 38px; padding: 0 18px; height: 43vw; perspective: 620px; }
       .hx-screen img { border-radius: 11px; box-shadow: 0 -10px 70px rgba(6,182,212,0.45); }
       .bento { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .b, .b-code, .b-list, .b-cmp, .b-saved, .b-open { grid-column: auto; grid-row: auto; padding: 20px; border-radius: 18px; }
@@ -656,6 +658,7 @@
     }
     @media (max-width: 360px) { .flow-list .n { display: none; } }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .roll-in, .flow .pulse, .flow-list li { animation: none; }
     }
   </style>
@@ -740,7 +743,7 @@
         </div>
         <div class="copy">
           <h2>Get running</h2>
-          <p class="section-desc">Install QObserva with pip, then start the local collector and dashboard with <code>qobserva up</code>. Open your browser to see runs, metrics, and analytics. Stop everything with <code>qobserva down</code>.</p>
+          <p class="section-desc">Your own local dashboard, ready in minutes. Install with pip, run <code>qobserva up</code> and open it in your browser. Stop everything with <code>qobserva down</code>.</p>
         </div>
       </div>
     </section>
@@ -878,15 +881,15 @@
         <p class="section-desc">One observability layer for every major <span class="phrase-highlight">Python quantum SDK</span>. Same decorator, same dashboard, same schema.<sup>*</sup></p>
         <div class="flow">
           <div class="flow-sdks"><span><i><img src="images/sdk/qiskit.svg" alt="" class="sdk-logo-light" /></i>Qiskit</span><span><i><img src="images/sdk/braket.png" alt="" /></i>Braket</span><span><i><img src="images/sdk/cirq.png" alt="" /></i>Cirq</span><span><i><img src="images/sdk/pennylane.ico" alt="" /></i>PennyLane</span><span><i><img src="images/sdk/pyquil.png" alt="" /></i>pyQuil</span><span><i><img src="images/sdk/dwave.png" alt="" /></i>D-Wave</span></div>
-          <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M83 0 C83 70 500 40 500 120"/><path class="pulse" style="--d:0.00s" pathLength="100" d="M83 0 C83 70 500 40 500 120"/><path class="wire" d="M250 0 C250 70 500 40 500 120"/><path class="pulse" style="--d:0.55s" pathLength="100" d="M250 0 C250 70 500 40 500 120"/><path class="wire" d="M417 0 C417 70 500 40 500 120"/><path class="pulse" style="--d:1.10s" pathLength="100" d="M417 0 C417 70 500 40 500 120"/><path class="wire" d="M583 0 C583 70 500 40 500 120"/><path class="pulse" style="--d:1.65s" pathLength="100" d="M583 0 C583 70 500 40 500 120"/><path class="wire" d="M750 0 C750 70 500 40 500 120"/><path class="pulse" style="--d:2.20s" pathLength="100" d="M750 0 C750 70 500 40 500 120"/><path class="wire" d="M917 0 C917 70 500 40 500 120"/><path class="pulse" style="--d:2.75s" pathLength="100" d="M917 0 C917 70 500 40 500 120"/></svg>
+          <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M83 0 C83 70 500 40 500 120"/><path class="pulse" style="--d:0.0s" pathLength="100" d="M83 0 C83 70 500 40 500 120"/><path class="wire" d="M250 0 C250 70 500 40 500 120"/><path class="pulse" style="--d:1.4s" pathLength="100" d="M250 0 C250 70 500 40 500 120"/><path class="wire" d="M417 0 C417 70 500 40 500 120"/><path class="pulse" style="--d:2.8s" pathLength="100" d="M417 0 C417 70 500 40 500 120"/><path class="wire" d="M583 0 C583 70 500 40 500 120"/><path class="pulse" style="--d:4.2s" pathLength="100" d="M583 0 C583 70 500 40 500 120"/><path class="wire" d="M750 0 C750 70 500 40 500 120"/><path class="pulse" style="--d:5.6s" pathLength="100" d="M750 0 C750 70 500 40 500 120"/><path class="wire" d="M917 0 C917 70 500 40 500 120"/><path class="pulse" style="--d:7.0s" pathLength="100" d="M917 0 C917 70 500 40 500 120"/></svg>
           <div class="flow-owl"><img src="images/QObserva_logo.png" alt="" /><code>@observe_run</code></div>
           <ul class="flow-list" aria-label="Runs from six SDKs in one list (sample data)">
-            <li style="--d:0.00s"><img src="images/sdk/qiskit.svg" alt="" class="sdk-logo-light" /><span><b>ghz_state</b><small>aer_simulator</small></span><span class="n">512 shots</span><em>success</em></li>
-            <li style="--d:0.55s"><img src="images/sdk/braket.png" alt="" /><span><b>ghz_state</b><small>braket_dm</small></span><span class="n">4,096 shots</span><em>success</em></li>
-            <li style="--d:1.10s"><img src="images/sdk/cirq.png" alt="" /><span><b>ghz_state</b><small>Simulator</small></span><span class="n">512 shots</span><em>success</em></li>
-            <li style="--d:1.65s"><img src="images/sdk/pennylane.ico" alt="" /><span><b>ghz_state</b><small>default.mixed</small></span><span class="n">1,024 shots</span><em>success</em></li>
-            <li style="--d:2.20s"><img src="images/sdk/pyquil.png" alt="" /><span><b>ghz_state</b><small>2q-qvm</small></span><span class="n">2,048 shots</span><em>success</em></li>
-            <li style="--d:2.75s"><img src="images/sdk/dwave.png" alt="" /><span><b>maxcut</b><small>SimulatedAnnealingSampler</small></span><span class="n">100 reads</span><em>success</em></li>
+            <li style="--d:0.0s"><img src="images/sdk/qiskit.svg" alt="" class="sdk-logo-light" /><span><b>ghz_state</b><small>aer_simulator</small></span><span class="n">512 shots</span><em>success</em></li>
+            <li style="--d:1.4s"><img src="images/sdk/braket.png" alt="" /><span><b>ghz_state</b><small>braket_dm</small></span><span class="n">4,096 shots</span><em>success</em></li>
+            <li style="--d:2.8s"><img src="images/sdk/cirq.png" alt="" /><span><b>ghz_state</b><small>Simulator</small></span><span class="n">512 shots</span><em>success</em></li>
+            <li style="--d:4.2s"><img src="images/sdk/pennylane.ico" alt="" /><span><b>ghz_state</b><small>default.mixed</small></span><span class="n">1,024 shots</span><em>success</em></li>
+            <li style="--d:5.6s"><img src="images/sdk/pyquil.png" alt="" /><span><b>ghz_state</b><small>2q-qvm</small></span><span class="n">2,048 shots</span><em>success</em></li>
+            <li style="--d:7.0s"><img src="images/sdk/dwave.png" alt="" /><span><b>maxcut</b><small>SimulatedAnnealingSampler</small></span><span class="n">100 reads</span><em>success</em></li>
           </ul>
         </div>
         <p class="section-disclaimer"><sup>*</sup> Compatibility, supported adapters, and parameters vary by SDK. See the <a href="docs.html" class="disclaimer-link">documentation</a> for your SDK for details. The runs shown are sample data.</p>
