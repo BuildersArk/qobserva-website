@@ -534,7 +534,7 @@
     .b-list { grid-column: span 2; display: flex; flex-direction: column; }
     .b-sdks { margin-top: auto; padding-top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .b-sdks img { width: 100%; max-width: 30px; height: 30px; object-fit: contain; justify-self: center; }
-    .b-sdks .sdk-logo-light { filter: brightness(0) invert(1); }
+    .b-sdks img, .vs-top img { filter: brightness(0) invert(1); opacity: 0.9; }
     .b-cmp { grid-column: span 3; grid-row: span 2; }
     .vs { margin-top: 22px; }
     .vs > div { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; align-items: center; padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.1); }
@@ -943,9 +943,9 @@
 <span class="kw">def</span> experiment():
     ...</code></pre></div>
         <div class="b b-list"><h3>Every run in one list</h3><p>Search it, instead of digging through notebooks, consoles and log files.</p>
-          <div class="b-sdks"><img src="images/sdk/qiskit.svg" alt="Qiskit" title="Qiskit" class="sdk-logo-light" /><img src="images/sdk/braket.png" alt="Braket" title="Braket" /><img src="images/sdk/cirq.png" alt="Cirq" title="Cirq" /><img src="images/sdk/pennylane.ico" alt="PennyLane" title="PennyLane" /><img src="images/sdk/pyquil.png" alt="pyQuil" title="pyQuil" /><img src="images/sdk/dwave.png" alt="D-Wave" title="D-Wave" /></div></div>
+          <div class="b-sdks"><img src="images/sdk/qiskit.svg" alt="Qiskit" title="Qiskit" /><img src="images/sdk/braket-white.png" alt="Braket" title="Braket" /><img src="images/sdk/cirq.png" alt="Cirq" title="Cirq" /><img src="images/sdk/pennylane-white.png" alt="PennyLane" title="PennyLane" /><img src="images/sdk/pyquil.png" alt="pyQuil" title="pyQuil" /><img src="images/sdk/dwave.png" alt="D-Wave" title="D-Wave" /></div></div>
         <div class="b b-cmp"><h3>Compare runs side by side</h3><p>Two runs or two SDKs, without writing a script for each comparison.</p>
-          <div class="vs"><div class="vs-top"><span></span><b><img src="images/sdk/cirq.png" alt="" />Cirq</b><b><img src="images/sdk/braket.png" alt="" />Braket</b></div>
+          <div class="vs"><div class="vs-top"><span></span><b><img src="images/sdk/cirq.png" alt="" />Cirq</b><b><img src="images/sdk/braket-white.png" alt="" />Braket</b></div>
             <div><span>On target</span><b>97.7%<i style="--w:98%"></i></b><b>99.0%<i style="--w:99%"></i></b></div>
             <div><span>Runtime</span><b>44 ms<i style="--w:66%"></i></b><b>67 ms<i style="--w:100%"></i></b></div>
             <div><span>Circuit depth</span><b>4<i style="--w:100%"></i></b><b>4<i style="--w:100%"></i></b></div>
