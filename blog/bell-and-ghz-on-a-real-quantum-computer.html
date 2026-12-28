@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bell and GHZ on a real IBM quantum computer, compared with a simulator — QObserva</title>
+  <meta name="description" content="The same two circuits on ibm_kingston and on a simulator. Bell matched. GHZ lost five points, and nearly half of its wrong answers came from one qubit." />
+  <link rel="canonical" href="https://qobserva.com/blog/bell-and-ghz-on-a-real-quantum-computer.html" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#07080b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="QObserva" />
+  <meta property="og:title" content="Bell and GHZ on a real IBM quantum computer, compared with a simulator" />
+  <meta property="og:description" content="The same two circuits on ibm_kingston and on a simulator. Bell matched. GHZ lost five points, and nearly half of its wrong answers came from one qubit." />
+  <meta property="og:url" content="https://qobserva.com/blog/bell-and-ghz-on-a-real-quantum-computer.html" />
+  <meta property="og:image" content="https://qobserva.com/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Bell and GHZ on a real IBM quantum computer, compared with a simulator", "description": "The same two circuits on ibm_kingston and on a simulator. Bell matched. GHZ lost five points, and nearly half of its wrong answers came from one qubit.", "datePublished": "2026-12-28", "url": "https://qobserva.com/blog/bell-and-ghz-on-a-real-quantum-computer.html", "author": {"@type": "Organization", "name": "QObserva"}, "publisher": {"@type": "Organization", "name": "BuildersArk LLC"}}</script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <header>
+    <div class="wrap">
+    <nav>
+      <a href="/" class="logo"><img src="/images/QObserva_logo.png" alt="QObserva" class="logo-img" /><span>QObserva</span></a>
+      <button type="button" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#install">Install</a>
+        <a href="/#sdks">SDKs</a>
+        <a href="/#features">Features</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="https://github.com/BuildersArk/qobserva" target="_blank" rel="noopener">GitHub<svg class="gh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </div>
+    </nav>
+    </div>
+  </header>
+  <main class="wrap">
+<article class="post"><a class="back" href="/blog/">All articles</a><h1>Bell and GHZ on a real IBM quantum computer, compared with a simulator</h1><p class="meta">QObserva · <time datetime="2026-12-28">28 December 2026</time> · 5 min read · Runs from 26 December 2026</p><p>Bell and GHZ states are the first circuits most people run on a quantum computer. In theory every shot gives all zeros or all ones. On hardware some shots don't, and the wrong ones are the interesting part.</p>
+<p>We ran both circuits on a simulator and on <code>ibm_kingston</code>, a 156-qubit IBM machine, with 2,000 shots each. The Bell state did as well as the simulator said it would. The GHZ state didn't, and most of the gap came from <strong>one qubit</strong>.</p>
+<h2>The two circuits</h2>
+<p>Both start with a Hadamard on the first qubit, followed by a line of CNOTs. Two qubits give a Bell state. We used five for GHZ.</p>
+<div class="code"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.transpiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_preset_pass_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ibm_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">SamplerV2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ibm_runtime.fake_provider</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeTorino</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qobserva</span><span class="w"> </span><span class="kn">import</span> <span class="n">observe_run</span>
+
+<span class="n">SHOTS</span> <span class="o">=</span> <span class="mi">2000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chain</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Bell for n=2, GHZ for more: H, then CNOTs down the line."""</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure_all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_on</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">compiler</span> <span class="o">=</span> <span class="n">generate_preset_pass_manager</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">seed_transpiler</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+    <span class="n">compiled</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">chain</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+    <span class="nd">@observe_run</span><span class="p">(</span>
+        <span class="n">project</span><span class="o">=</span><span class="s2">"bell-and-ghz"</span><span class="p">,</span>
+        <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"sdk"</span><span class="p">:</span> <span class="s2">"qiskit"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">:</span> <span class="n">name</span><span class="p">},</span>
+        <span class="n">benchmark_params</span><span class="o">=</span><span class="p">{</span><span class="s2">"target_bitstrings"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"0"</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"1"</span> <span class="o">*</span> <span class="n">n</span><span class="p">]},</span>
+        <span class="n">await_result</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">job</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">SamplerV2</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">backend</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">compiled</span><span class="p">],</span> <span class="n">shots</span><span class="o">=</span><span class="n">SHOTS</span><span class="p">)</span>
+
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">job</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meas</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+    <span class="n">good</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"0"</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"1"</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">good</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SHOTS</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2"> all zeros or all ones"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">counts</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">backend</span> <span class="o">=</span> <span class="n">FakeTorino</span><span class="p">()</span>
+    <span class="n">run_on</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"bell"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">run_on</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="s2">"ghz"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>FakeTorino</code> is a simulator that ships with Qiskit Runtime. It uses noise measured on another IBM machine, so it's free and needs no IBM login. Install what you need and run it:</p>
+<div class="code"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>qobserva<span class="w"> </span><span class="s2">"qobserva-agent[qiskit]"</span><span class="w"> </span>qiskit-ibm-runtime<span class="w"> </span>qiskit-aer
+qobserva<span class="w"> </span>up
+python<span class="w"> </span>bell_ghz.py
+</code></pre></div>
+
+<p><code>@observe_run</code> saves each run with its counts, compiled circuit and settings, so they can be compared later in the local dashboard.</p>
+<p>To use the real machine, change the backend:</p>
+<div class="code"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ibm_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">QiskitRuntimeService</span>
+
+<span class="n">backend</span> <span class="o">=</span> <span class="n">QiskitRuntimeService</span><span class="p">()</span><span class="o">.</span><span class="n">backend</span><span class="p">(</span><span class="s2">"ibm_kingston"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Our two jobs used 6 seconds of quantum time on IBM's free Open Plan.</p>
+<h2>The results</h2>
+<p>This is the share of shots that came out as all zeros or all ones:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Where it ran</th>
+<th>Bell, 2 qubits</th>
+<th>GHZ, 5 qubits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FakeTorino</code> simulator</td>
+<td>98.2%</td>
+<td>92.3%</td>
+</tr>
+<tr>
+<td>Simulator with <code>ibm_kingston</code>'s published error rates</td>
+<td>98.1%</td>
+<td>93.3%</td>
+</tr>
+<tr>
+<td><strong><code>ibm_kingston</code>, real run</strong></td>
+<td><strong>98.7%</strong></td>
+<td><strong>88.3%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>FakeTorino</code> copies a different machine, so we added the second row. It uses the gate and readout errors IBM published for <code>ibm_kingston</code> an hour before our jobs.</p>
+<p>For Bell, the real machine and both simulations agree: with 2,000 shots, differences this small are just chance. For GHZ it was five points worse than its own error rates suggest. That's about 100 extra wrong shots out of 2,000.</p>
+<h2>Look at the wrong answers</h2>
+<p>The percentage says something went wrong. The outcomes say what.</p>
+<figure class="shot"><a href="/images/blog/bell-ghz-run.webp"><img alt="Measurement results of the GHZ run on ibm_kingston: 00000 954 times, 11111 811 times, 10111 102 times, then a long tail" src="/images/blog/bell-ghz-run.webp" loading="lazy" /></a><figcaption>The GHZ run on ibm_kingston, in the QObserva dashboard.</figcaption></figure>
+<p>There were 235 wrong shots. If the errors were spread evenly, no single pattern would stand out. But <code>10111</code> appeared 102 times, which is 43% of them.</p>
+<figure class="chart"><figcaption><strong>Wrong answers in the GHZ run</strong><span>Shots out of 2,000, the eight most common wrong answers</span></figcaption><div class="ch-key"><span><i class="m"></i>Measured on ibm_kingston</span><span><i class="p"></i>Predicted from its published error rates</span></div><div class="ch-row" tabindex="0"><code>10111</code><div class="ch-bars"><i class="m" style="width:100.0%"></i><i class="p" style="width:22.8%"></i></div><b>102</b><span class="ch-tip">Measured 102, predicted 23.3</span></div><div class="ch-row" tabindex="0"><code>11110</code><div class="ch-bars"><i class="m" style="width:22.5%"></i><i class="p" style="width:13.9%"></i></div><b>23</b><span class="ch-tip">Measured 23, predicted 14.2</span></div><div class="ch-row" tabindex="0"><code>00111</code><div class="ch-bars"><i class="m" style="width:15.7%"></i><i class="p" style="width:1.6%"></i></div><b>16</b><span class="ch-tip">Measured 16, predicted 1.6</span></div><div class="ch-row" tabindex="0"><code>00011</code><div class="ch-bars"><i class="m" style="width:12.7%"></i><i class="p" style="width:1.1%"></i></div><b>13</b><span class="ch-tip">Measured 13, predicted 1.1</span></div><div class="ch-row" tabindex="0"><code>01111</code><div class="ch-bars"><i class="m" style="width:11.8%"></i><i class="p" style="width:13.2%"></i></div><b>12</b><span class="ch-tip">Measured 12, predicted 13.5</span></div><div class="ch-row" tabindex="0"><code>11101</code><div class="ch-bars"><i class="m" style="width:10.8%"></i><i class="p" style="width:8.1%"></i></div><b>11</b><span class="ch-tip">Measured 11, predicted 8.3</span></div><div class="ch-row" tabindex="0"><code>11011</code><div class="ch-bars"><i class="m" style="width:10.8%"></i><i class="p" style="width:15.3%"></i></div><b>11</b><span class="ch-tip">Measured 11, predicted 15.6</span></div><div class="ch-row" tabindex="0"><code>11100</code><div class="ch-bars"><i class="m" style="width:8.8%"></i><i class="p" style="width:1.2%"></i></div><b>9</b><span class="ch-tip">Measured 9, predicted 1.2</span></div><details><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Outcome</th><th>Measured</th><th>Predicted</th></tr></thead><tbody><tr><td><code>10111</code></td><td>102</td><td>23.3</td></tr><tr><td><code>11110</code></td><td>23</td><td>14.2</td></tr><tr><td><code>00111</code></td><td>16</td><td>1.6</td></tr><tr><td><code>00011</code></td><td>13</td><td>1.1</td></tr><tr><td><code>01111</code></td><td>12</td><td>13.5</td></tr><tr><td><code>11101</code></td><td>11</td><td>8.3</td></tr><tr><td><code>11011</code></td><td>11</td><td>15.6</td></tr><tr><td><code>11100</code></td><td>9</td><td>1.2</td></tr></tbody></table></div></details></figure>
+<p>The published error rates predict about 23 of those. We got more than four times that.</p>
+<p>There is a smaller surprise too. In <code>00111</code>, <code>00011</code>, <code>11100</code> and <code>11000</code> the chain splits in two: one end says 0 and the other says 1. We saw 46 of those and expected about 5. That's what an error in the middle of the circuit looks like, because every CNOT after it copies the wrong value. The rest of this article is about the big one.</p>
+<h2>Which qubit is it?</h2>
+<p>Qiskit prints qubit 0 on the right, so in <code>10111</code> the zero belongs to qubit 3. This short function does the same check for every qubit. It counts how often one qubit was the only one that disagreed:</p>
+<div class="code"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">flips</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""For each qubit: how often was it the only one that disagreed?"""</span>
+    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">bit</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">q</span>  <span class="c1"># Qiskit prints qubit 0 on the right</span>
+        <span class="n">zeros</span><span class="p">,</span> <span class="n">ones</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"1"</span> <span class="o">*</span> <span class="n">n</span>
+        <span class="n">up</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">format</span><span class="p">(</span><span class="n">bit</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"0</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">b"</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">down</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">format</span><span class="p">((</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">bit</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"0</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">b"</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"qubit </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2">:  0 to 1: </span><span class="si">{</span><span class="n">up</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">counts</span><span class="p">[</span><span class="n">zeros</span><span class="p">])</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">"  1 to 0: </span><span class="si">{</span><span class="n">down</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">down</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">counts</span><span class="p">[</span><span class="n">ones</span><span class="p">])</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>For the real GHZ run it prints:</p>
+<div class="code"><pre><span></span><code>qubit 0:  0 to 1: 0.5%  1 to 0: 2.8%
+qubit 1:  0 to 1: 0.4%  1 to 0: 1.3%
+qubit 2:  0 to 1: 0.1%  1 to 0: 1.3%
+qubit 3:  0 to 1: 0.7%  1 to 0: 11.2%
+qubit 4:  0 to 1: 0.7%  1 to 0: 1.5%
+</code></pre></div>
+
+<p>When the other four qubits read 1, qubit 3 read 0 about 11% of the time. In the other direction it was wrong less than 1% of the time.</p>
+<p>The compiled circuit shows that qubit 3 ran on physical qubit 70. On the simulator, qubit 3 looked normal. The Bell circuit used qubits 67 and 68, so it never touched qubit 70. That fits with Bell doing well.</p>
+<h2>Did the calibration warn us?</h2>
+<p>Partly. Here is what IBM published for our five qubits an hour earlier, next to what we saw:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Physical qubit</th>
+<th>Published: 1 read as 0</th>
+<th>T1</th>
+<th>Our run: 1 became 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>67</td>
+<td>0.8%</td>
+<td>381 µs</td>
+<td>2.8%</td>
+</tr>
+<tr>
+<td>68</td>
+<td>0.5%</td>
+<td>239 µs</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>69</td>
+<td>1.0%</td>
+<td>351 µs</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td><strong>70</strong></td>
+<td><strong>1.3%</strong></td>
+<td><strong>130 µs</strong></td>
+<td><strong>11.2%</strong></td>
+</tr>
+<tr>
+<td>71</td>
+<td>0.9%</td>
+<td>195 µs</td>
+<td>1.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qubit 70 was already the weakest of the five on both numbers. But 1.3% is about average for this machine, so nothing in the table says "expect 11%".</p>
+<h2>What we don't know</h2>
+<p>One run can't tell us the cause. A 1 that turns into a 0 could be the qubit losing its energy before it's measured, or the readout getting it wrong. The published T1 of 130 µs would explain about 2.5% at most, so ordinary decay isn't enough. The qubit may have changed since it was calibrated, which happens on real devices.</p>
+<p>To find out, we would:</p>
+<ul>
+<li>run the same circuit again on another day</li>
+<li>prepare qubit 70 in the 1 state, with nothing else, and measure it</li>
+<li>run GHZ on five other qubits, by setting <code>initial_layout</code></li>
+</ul>
+<h2>What to take from this</h2>
+<ol>
+<li><strong>Look at the outcomes, not only the score.</strong> 88% looks like general noise. The counts showed one qubit with one kind of error.</li>
+<li><strong>Compare with the right simulator.</strong> A simulator copied from another machine gives a rough idea. The device's own error rates gave us a real expectation to check against.</li>
+<li><strong>Save the compiled circuit with the result.</strong> Without the qubit numbers, "qubit 3" would have meant nothing the next day.</li>
+</ol>
+<p>There was one more surprise. IBM reported the Bell job as "running" 1.5 seconds after we sent it, but its circuits started more than three and a half minutes later. That's the subject of our next article.</p>
+<h2>Try it yourself</h2>
+<p>The code above runs as it is on the simulator. Your numbers will differ from ours by a few shots, because every run is random.</p>
+<p>QObserva works with Qiskit, Braket, Cirq, PennyLane, pyQuil and D-Wave. The <a href="/docs.html">documentation</a> has an example for each.</p>
+<p><em>We build QObserva, the tool used here to record the runs. The two IBM jobs ran on 26 December 2026 with Qiskit 2.6.3. No error mitigation was used.</em></p><aside class="cta-box"><h2>Record your own runs</h2><p>Your own local dashboard, ready in minutes.</p><pre><code>pip install qobserva
+qobserva up</code></pre><a href="/docs.html">Read the documentation</a></aside></article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/docs.html">Documentation</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/BuildersArk/qobserva" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/qobserva" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/license.html">License</a>
+      </div>
+      <div class="footer-bottom">
+        <div class="legal">© BuildersArk LLC. QObserva is a product of BuildersArk LLC.</div>
+        <img src="/images/BuildersArk.png" alt="Builders Ark LLC" class="footer-logo" />
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var hamburger = document.querySelector('.hamburger-btn');
+      var nav = document.querySelector('nav');
+      var navLinks = document.querySelector('.nav-links');
+      if (hamburger && nav) {
+        hamburger.addEventListener('click', function() {
+          nav.classList.toggle('nav-open');
+          hamburger.setAttribute('aria-expanded', nav.classList.contains('nav-open'));
+        });
+        if (navLinks) {
+          navLinks.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', function() {
+              nav.classList.remove('nav-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
