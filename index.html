@@ -547,7 +547,7 @@
     .b-saved { grid-column: span 3; display: flex; flex-direction: column; justify-content: center; }
     .b-saved ul { list-style: none; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; padding: 0; }
     .b-saved li { padding: 7px 14px; border-radius: 99px; font-size: 0.92rem; font-weight: 500; color: #a5f3fc; background: rgba(6,182,212,0.16); }
-    .b-open { grid-column: span 3; display: flex; gap: 20px; align-items: center; } .b-open img { flex: none; }
+    .b-open { grid-column: span 3; display: flex; gap: 20px; align-items: center; } .b-open picture { flex: none; } .b-open img { display: block; }
     .b-rep { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; grid-template-rows: 224px; align-items: center; height: 280px; }
     .b-rep img { width: 100%; height: auto; align-self: start; margin-top: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); }
     .features-section { padding: 88px 0; }
@@ -646,7 +646,7 @@
       .b, .b-code, .b-list, .b-cmp, .b-saved, .b-open { grid-column: auto; grid-row: auto; padding: 20px; border-radius: 18px; }
       .b-code pre { font-size: 0.76rem; padding: 14px; margin-top: 16px; }
       .vs > div { gap: 12px; }
-      .b-open { align-items: flex-start; gap: 16px; } .b-open img { width: 44px; height: 44px; }
+      .b-open { flex-direction: column-reverse; align-items: flex-start; gap: 18px; } .b-open img { width: min(100%, 236px); height: auto; }
       .b-rep { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 18px; height: 300px; align-content: start; } .b-rep img { width: 150%; margin-top: 0; }
       .sdks-section { padding: 56px 0; }
       .sdks-section .wrap > .section-desc { margin-bottom: 30px; }
@@ -952,7 +952,7 @@
             <small>GHZ state, two runs from the sample data</small></div></div>
         <div class="b b-saved"><h3>Know what produced each result</h3><p>Saved with every run, so you don't have to guess later.</p>
           <ul><li>SDK version</li><li>Backend</li><li>Shots</li><li>Circuit</li></ul></div>
-        <div class="b b-open"><img src="images/openqlogbook-icon.svg" alt="" width="56" height="56" /><div><h3>One open format for six SDKs</h3><p>Every SDK returns results in its own shape. <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a> records them all the same way.</p></div></div>
+        <div class="b b-open"><picture><source media="(max-width: 768px)" srcset="images/openqlogbook.svg" /><img src="images/openqlogbook-icon.svg" alt="" width="56" height="56" /></picture><div><h3>One open format for six SDKs</h3><p>Every SDK returns results in its own shape. <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a> records them all the same way.</p></div></div>
         <div class="b b-rep"><div><h3>Reports ready to share</h3><p>Save charts and trends as a PDF, or export the data as CSV. No more screenshots pasted into slides.</p></div>
           <img src="images/screens/report.webp" alt="QObserva report page with charts (sample data)" width="1440" height="900" loading="lazy" /></div>
       </div>
