@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your IBM Quantum job says “running”. It may still be waiting. — QObserva</title>
+  <meta name="description" content="Our two-qubit job was marked running after 1.5 seconds. Its circuits started 218 seconds later. Here is what the status means and how to see the real times." />
+  <link rel="canonical" href="https://qobserva.com/blog/ibm-quantum-job-running-but-waiting.html" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#07080b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="QObserva" />
+  <meta property="og:title" content="Your IBM Quantum job says “running”. It may still be waiting." />
+  <meta property="og:description" content="Our two-qubit job was marked running after 1.5 seconds. Its circuits started 218 seconds later. Here is what the status means and how to see the real times." />
+  <meta property="og:url" content="https://qobserva.com/blog/ibm-quantum-job-running-but-waiting.html" />
+  <meta property="og:image" content="https://qobserva.com/images/blog/ibm-quantum-job-running-but-waiting-share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your IBM Quantum job says \u201crunning\u201d. It may still be waiting.", "description": "Our two-qubit job was marked running after 1.5 seconds. Its circuits started 218 seconds later. Here is what the status means and how to see the real times.", "datePublished": "2027-01-01", "url": "https://qobserva.com/blog/ibm-quantum-job-running-but-waiting.html", "author": {"@type": "Organization", "name": "QObserva"}, "publisher": {"@type": "Organization", "name": "BuildersArk LLC"}}</script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <header>
+    <div class="wrap">
+    <nav>
+      <a href="/" class="logo"><img src="/images/QObserva_logo.png" alt="QObserva" class="logo-img" /><span>QObserva</span></a>
+      <button type="button" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#install">Install</a>
+        <a href="/#sdks">SDKs</a>
+        <a href="/#features">Features</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="https://github.com/BuildersArk/qobserva" target="_blank" rel="noopener">GitHub<svg class="gh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </div>
+    </nav>
+    </div>
+  </header>
+  <main class="wrap">
+<article class="post"><a class="back" href="/blog/">All articles</a><h1>Your IBM Quantum job says “running”. It may still be waiting.</h1><p class="meta">QObserva · <time datetime="2027-01-01">1 January 2027</time> · 3 min read · Runs from 28 September and 26 December 2026</p><p>We sent a two-qubit circuit to <code>ibm_kingston</code>. After 1.5 seconds IBM reported the job as running. It finished 221 seconds after that.</p>
+<p>The circuits themselves took 1.5 seconds. For the other three and a half minutes, the job was "running" but not on the quantum computer.</p>
+<h2>What “running” means</h2>
+<p>IBM's documentation says this directly. Every job needs some classical preparation first, and a job moves to In progress (<code>RUNNING</code>) "as soon as this classical processing begins", "not when it starts executing on the QPU". The QPU is the quantum computer itself. Several jobs can be in progress at once, but only one at a time can use it. (<a href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/monitor-job">IBM: monitor a job</a>)</p>
+<p>So <code>RUNNING</code> covers three things: preparing the job, waiting for the machine, and using it.</p>
+<h2>Four real jobs</h2>
+<p>These are small circuits we ran on <code>ibm_kingston</code>, using the times IBM recorded:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Sent to "running"</th>
+<th>"Running" to first circuit</th>
+<th>On the machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 September, 1,024 shots</td>
+<td>1.0 s</td>
+<td>1.3 s</td>
+<td>1.3 s</td>
+</tr>
+<tr>
+<td>28 September, 1,024 shots</td>
+<td>1.2 s</td>
+<td>1.8 s</td>
+<td>1.2 s</td>
+</tr>
+<tr>
+<td>26 December, GHZ, 2,000 shots</td>
+<td>1.4 s</td>
+<td><strong>101.3 s</strong></td>
+<td>1.5 s</td>
+</tr>
+<tr>
+<td>26 December, Bell, 2,000 shots</td>
+<td>1.5 s</td>
+<td><strong>218.4 s</strong></td>
+<td>1.5 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first and last columns hardly change. All the difference is in the middle one, and the job status doesn't show it.</p>
+<p>The wait can also come earlier. Another job on 28 September spent 44 seconds before it was marked as running, then finished 6 seconds later.</p>
+<h2>See the real times for your job</h2>
+<p>IBM returns everything you need with a finished job. This script reads it, and reading a job uses no quantum time:</p>
+<div class="code"><pre><span></span><code><span class="sd">"""When was a finished IBM job really on the quantum computer?"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ibm_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">QiskitRuntimeService</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">stamp</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">stamp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="s2">"+00:00"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">job_times</span><span class="p">(</span><span class="n">job</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">parse</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">job</span><span class="o">.</span><span class="n">metrics</span><span class="p">()[</span><span class="s2">"timestamps"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="p">}</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"executor"</span><span class="p">]</span><span class="o">.</span><span class="n">chunk_timing</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">start</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chunks</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">stop</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chunks</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">took</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"created to running"</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="s2">"running"</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="s2">"created"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">"running to first circuit"</span><span class="p">,</span> <span class="n">start</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="s2">"running"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">"circuits on the machine"</span><span class="p">,</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"last circuit to finished"</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="s2">"finished"</span><span class="p">]</span> <span class="o">-</span> <span class="n">stop</span><span class="p">),</span>
+    <span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">26</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">took</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">job_times</span><span class="p">(</span><span class="n">QiskitRuntimeService</span><span class="p">()</span><span class="o">.</span><span class="n">job</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</code></pre></div>
+
+<p>Run it with a job ID from your own account. This is our Bell job:</p>
+<div class="code"><pre><span></span><code>created to running            1.5 s
+running to first circuit    218.4 s
+circuits on the machine       1.5 s
+last circuit to finished      1.4 s
+</code></pre></div>
+
+<p>It needs <code>qiskit-ibm-runtime</code> 0.52 or later, and a job sent with that version's <code>SamplerV2</code>.</p>
+<p>If you record your runs with QObserva, the same numbers are on the run's page:</p>
+<figure class="shot"><a href="/images/blog/ibm-job-timeline.webp"><img alt="Job Timeline for the Bell run: waiting in the queue 1.47 s, running 3.7 min, total 3.7 min, QPU chunks 1.50 s" src="/images/blog/ibm-job-timeline.webp" loading="lazy" /></a><figcaption>The Bell job in the QObserva dashboard. The last box is the time on the quantum computer.</figcaption></figure>
+<p>Note the first box. "Waiting (queue)" is the time until IBM said "running", so on its own it has the same problem. The box to trust is "QPU Chunks".</p>
+<h2>Does the wait cost you anything?</h2>
+<p>Not in quantum time. IBM says that "a long In progress time does not increase your reported usage or cost". Our Bell job was charged 3 seconds.</p>
+<p>It does matter in two cases:</p>
+<ul>
+<li><strong>You're timing your program.</strong> A stopwatch around <code>job.result()</code> measured almost four minutes for 1.5 seconds of work. If you compare machines or settings that way, you're mostly comparing queues.</li>
+<li><strong>You run a loop.</strong> An algorithm that sends 100 jobs, one after another, can wait 100 times. IBM's <a href="https://quantum.cloud.ibm.com/docs/en/guides/execution-modes">sessions and batches</a> exist for this.</li>
+</ul>
+<h2>What we can't tell you</h2>
+<p>IBM reports when a job starts "running" and when its circuits start. It doesn't split the time in between, so we don't know how much of the 218 seconds was preparation and how much was waiting for other jobs. Four jobs are also too few to say what's normal. Check your own.</p>
+<p><em>We build QObserva, the tool used here to record the runs. The code was tested on our own finished jobs with Qiskit 2.6.3 and qiskit-ibm-runtime 0.53.0.</em></p><aside class="cta-box"><h2>Record your own runs</h2><p>Your own local dashboard, ready in minutes.</p><pre><code>pip install qobserva
+qobserva up</code></pre><a href="/docs.html">Read the documentation</a></aside></article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/docs.html">Documentation</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/BuildersArk/qobserva" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/qobserva" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/openqlogbook" target="_blank" rel="noopener">OpenQLogbook</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/license.html">License</a>
+      </div>
+      <div class="footer-bottom">
+        <div class="legal">© BuildersArk LLC. QObserva is a product of BuildersArk LLC.</div>
+        <img src="/images/BuildersArk.png" alt="Builders Ark LLC" class="footer-logo" />
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var hamburger = document.querySelector('.hamburger-btn');
+      var nav = document.querySelector('nav');
+      var navLinks = document.querySelector('.nav-links');
+      if (hamburger && nav) {
+        hamburger.addEventListener('click', function() {
+          nav.classList.toggle('nav-open');
+          hamburger.setAttribute('aria-expanded', nav.classList.contains('nav-open'));
+        });
+        if (navLinks) {
+          navLinks.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', function() {
+              nav.classList.remove('nav-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
